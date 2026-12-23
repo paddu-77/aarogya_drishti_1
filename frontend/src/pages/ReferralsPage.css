@@ -1,0 +1,5 @@
+.field { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; font-weight: 500; }
+.refs-toggle { font-size: 14px; color: var(--ink); }
+.refs-toggle input { width: 18px; height: 18px; }
+.refs-badges { display: flex; flex-wrap: wrap; gap: 4px; }
+table.data tr.refs-overdue td:first-child { box-shadow: inset 4px 0 0 var(--danger); }

@@ -1,0 +1,8 @@
+.pipeline { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 16px; }
+.pipe-step { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; font: inherit; }
+.pipe-step strong { font-size: 22px; color: var(--primary); }
+.pipe-step span { font-size: 11px; color: var(--muted); text-align: center; }
+.pipe-step.on { background: var(--sidebar); border-color: var(--sidebar); }
+.pipe-step.on strong, .pipe-step.on span { color: #fff; }
+.diag-help { font-size: 13px; margin: 0; }
+@media (max-width: 800px) { .pipeline { grid-template-columns: repeat(3, 1fr); } }

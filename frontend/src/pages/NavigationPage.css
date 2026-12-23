@@ -1,0 +1,28 @@
+.task-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; margin-bottom: 16px; }
+.task-card h4 { margin: 8px 0 2px; }
+.task-card p { margin: 4px 0; }
+.task-card.overdue { border-left: 4px solid var(--danger); }
+.task-card.lost { background: var(--danger-50); }
+.task-top { display: flex; justify-content: space-between; gap: 6px; }
+.task-badges { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+.task-notes { background: var(--primary-50); border-radius: 8px; padding: 6px 10px; font-size: 14px; }
+.task-flag { background: var(--warn-50); color: var(--warn-ink); border-radius: 8px; padding: 6px 10px; font-size: 13px; }
+.task-card .row-actions { margin-top: 10px; flex-wrap: wrap; }
+.transport-row { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
+.transport-row .check-row { font-size: 13px; color: var(--ink); }
+.history-toggle { margin-top: 10px; font-size: 13px; border: 0; background: none; padding: 0; color: var(--primary); cursor: pointer; text-decoration: underline; font-weight: 600; }
+.attempt-list { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.attempt-list li { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.attempt-list li p { margin: 2px 0 0; }
+.nav-tab-help { font-size: 13px; margin: -6px 0 12px; }
+.pathway-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.pathway-box { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; background: var(--surface-2); }
+.pathway-box h4 { margin: 0 0 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.pathway-count { background: var(--sidebar); color: #fff; border-radius: 999px; padding: 1px 10px; font-size: 13px; }
+.pathway-box ul { list-style: none; margin: 0; padding: 0; max-height: 260px; overflow-y: auto; }
+.pathway-box li { padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+.pathway-box li:last-child { border-bottom: 0; }
+.list-row { border-bottom: 1px solid var(--line); padding: 6px 0; margin: 0; }
+.full-text { width: 100%; box-sizing: border-box; }
+.followup-history h4 { margin: 18px 0 6px; color: var(--green-900); font-size: 14px; }
+.followup-history h4:first-child { margin-top: 0; }

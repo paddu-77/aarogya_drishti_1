@@ -1,0 +1,2 @@
+.row-urgent td { background: var(--danger-50); }
+.row-urgent td:first-child { border-left: 4px solid var(--danger); }

@@ -1,0 +1,4 @@
+.status-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.status-chips .chip { cursor: pointer; border: 1px solid var(--line); background: var(--surface); font: inherit; }
+.status-chips .chip-on { background: var(--sidebar); color: #fff; border-color: var(--sidebar); }
+.appt-attendance { font-size: 13px; min-width: 160px; }

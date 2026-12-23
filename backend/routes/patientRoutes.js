@@ -1,0 +1,13 @@
+const router = require("express").Router();
+const c = require("../controllers/patientController");
+const { authorize, CLINICAL_ROLES } = require("../middleware/auth");
+const clinical = authorize.apply(null, CLINICAL_ROLES);
+router.get("/", clinical, c.listPatients);
+router.post("/", authorize("HEALTH_WORKER", "MEDICAL_OFFICER"), c.createPatient);
+router.get("/:id", clinical, c.getPatient);
+router.put("/:id", authorize("HEALTH_WORKER", "MEDICAL_OFFICER"), c.updatePatient);
+router.delete("/:id", authorize("HEALTH_WORKER", "MEDICAL_OFFICER"), c.deactivatePatient);
+router.post("/:id/consents", authorize("HEALTH_WORKER", "MEDICAL_OFFICER", "SPECIALIST"), c.addConsent);
+router.get("/:id/consents", clinical, c.listConsents);
+router.get("/:id/history", clinical, c.getHistory);
+module.exports = router;

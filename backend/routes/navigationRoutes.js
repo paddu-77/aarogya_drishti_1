@@ -1,0 +1,16 @@
+const router = require("express").Router();
+const c = require("../controllers/navigationController");
+const { authorize } = require("../middleware/auth");
+const nav = authorize("NAVIGATOR", "MEDICAL_OFFICER");
+router.get("/", nav, c.listTasks);
+router.get("/health-worker-tasks", authorize("HEALTH_WORKER"), c.listHealthWorkerTasks);
+router.get("/queues", nav, c.queues);
+router.get("/patients", nav, c.listPatients);
+router.get("/patients/:patientId/history", nav, c.patientHistory);
+router.post("/", nav, c.createTask);
+router.put("/:id", nav, c.updateTask);
+router.post("/:id/claim", authorize("NAVIGATOR"), c.claimTask);
+router.get("/:id/attempts", nav, c.listAttempts);
+router.post("/:id/attempts", nav, c.addAttempt);
+router.post("/:id/escalate", nav, c.escalateTask);
+module.exports = router;

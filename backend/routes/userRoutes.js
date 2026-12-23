@@ -1,0 +1,10 @@
+const router = require("express").Router();
+const c = require("../controllers/userController");
+const { authorize, CLINICAL_ROLES } = require("../middleware/auth");
+router.get("/specialists", authorize.apply(null, CLINICAL_ROLES), c.listSpecialists);
+router.get("/navigators", authorize("MEDICAL_OFFICER"), c.listNavigators);
+router.get("/", authorize("DISTRICT_ADMIN"), c.listUsers);
+router.post("/", authorize("DISTRICT_ADMIN"), c.createUser);
+router.patch("/:id/active", authorize("DISTRICT_ADMIN"), c.setUserActive);
+router.patch("/:id/role", authorize("DISTRICT_ADMIN"), c.setUserRole);
+module.exports = router;

@@ -1,0 +1,39 @@
+.plogin { display: flex; flex-direction: column; gap: 18px; }
+.plogin-head h2 { margin: 0 0 4px; font-size: 24px; color: var(--green-900); }
+.plogin-head p { margin: 0; color: var(--muted); }
+.plogin-help { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.plogin-expired { color: var(--danger); font-weight: 700; }
+.plogin-consent { font-size: 13.5px; font-weight: 500; color: var(--ink); align-items: flex-start; }
+.plogin-consent input { margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; }
+.plogin-devnote { color: var(--warn); }
+
+.plogin-sent { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 14px; padding: 10px 12px; border-radius: 10px; background: var(--success-50); color: var(--success-ink); }
+.plogin-sent .link-btn { margin-left: auto; }
+.plogin-dev strong { display: block; margin-bottom: 2px; }
+.plogin-dev-code { margin-top: 6px !important; font-weight: 700; }
+.plogin-dev-code code { font-size: 18px; letter-spacing: .25em; background: #fff; border: 1px dashed var(--highlight); padding: 2px 8px; border-radius: 6px; }
+.plogin-otp { font-size: 22px !important; letter-spacing: .5em; text-align: center; font-weight: 700; }
+.plogin-resend { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+
+.link-btn { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--primary); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.link-btn:disabled { color: var(--muted); cursor: not-allowed; }
+
+.plogin-step-title { margin: 0 0 4px; font-size: 18px; }
+.plogin-profiles { display: flex; flex-direction: column; gap: 10px; }
+.plogin-profile { flex-direction: row; align-items: center; gap: 12px; border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; cursor: pointer; font-weight: 500; color: var(--ink); }
+.plogin-profile input { width: 18px; height: 18px; }
+.plogin-profile.on { border-color: var(--primary); background: var(--primary-50); }
+.plogin-profile strong { display: block; font-size: 15px; }
+.plogin-profile small { color: var(--muted); }
+.plogin-profile-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--primary-100); color: var(--primary); display: grid; place-items: center; }
+
+.plogin-privacy { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; font-size: 13.5px; background: var(--surface-2); }
+.plogin-privacy summary { cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: 8px; color: var(--green-900); }
+.plogin-privacy ul { margin: 10px 0 0; padding-left: 20px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
+
+.plogin-help-box { border-top: 1px solid var(--line); padding-top: 16px; font-size: 13.5px; }
+.plogin-help-box h3 { margin: 0 0 4px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+.plogin-help-box p { margin: 0 0 10px; color: var(--muted); }
+.plogin-help-links { display: flex; gap: 10px; flex-wrap: wrap; }
+.plogin-help-links a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 999px; background: var(--primary-50); color: var(--primary-dark); text-decoration: none; font-weight: 600; }
+.plogin-help-links a:hover { background: var(--primary-100); }

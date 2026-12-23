@@ -1,0 +1,11 @@
+const router = require("express").Router();
+const c = require("../controllers/investigationController");
+const { authorize, CLINICAL_ROLES } = require("../middleware/auth");
+const { reportUpload } = require("../middleware/upload");
+router.get("/", authorize.apply(null, CLINICAL_ROLES), c.listInvestigations);
+router.post("/", authorize("SPECIALIST", "MEDICAL_OFFICER"), c.createInvestigation);
+router.put("/:id", authorize("SPECIALIST", "MEDICAL_OFFICER", "NAVIGATOR"), reportUpload.single("report"), c.updateInvestigation);
+router.post("/:id/approve-result", authorize("SPECIALIST", "MEDICAL_OFFICER"), c.approveResult);
+router.post("/:id/release-to-patient", authorize("SPECIALIST", "MEDICAL_OFFICER"), c.releaseToPatient);
+router.get("/:id/report", authorize.apply(null, CLINICAL_ROLES), c.getReport);
+module.exports = router;

@@ -1,0 +1,4 @@
+.slot-title { font-weight: 600; margin: 4px 0 8px; }
+.slot-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.slot { border: 1px solid var(--primary-100); background: var(--surface); color: var(--primary); border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; }
+.slot.chosen { background: var(--sidebar); color: #fff; border-color: var(--sidebar); }

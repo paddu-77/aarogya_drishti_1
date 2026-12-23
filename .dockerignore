@@ -1,0 +1,17 @@
+**/node_modules
+**/.env
+**/.env.*
+!**/.env.example
+backend/uploads
+backups
+**/dist
+.git
+.gitignore
+**/*.log
+**/*.dump
+docs
+ops
+Dockerfile.*
+docker-compose*.yml
+.vscode
+.cursor

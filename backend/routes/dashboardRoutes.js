@@ -1,0 +1,10 @@
+const router = require("express").Router();
+const c = require("../controllers/dashboardController");
+const d = require("../controllers/districtController");
+const { authorize, STAFF_ROLES } = require("../middleware/auth");
+router.get("/summary", authorize.apply(null, STAFF_ROLES), c.getSummary);
+router.get("/ops-health", authorize("DISTRICT_ADMIN"), c.getOpsHealth);
+router.get("/audit", authorize("DISTRICT_ADMIN"), c.listAudit);
+router.get("/district", authorize("DISTRICT_ADMIN", "MEDICAL_OFFICER"), d.district);
+router.get("/district/export", authorize("DISTRICT_ADMIN"), d.exportDistrict);
+module.exports = router;

@@ -1,0 +1,22 @@
+# Aarogya Drishti web app (PWA). Build from the repository root:
+#   docker build -f Dockerfile.frontend --build-arg VITE_API_URL=https://example.org/api -t aarogya-frontend .
+# VITE_API_URL is baked into the bundle at build time; rebuild the image when it changes.
+
+FROM node:24-alpine AS build
+WORKDIR /app/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+ARG VITE_API_URL
+RUN test -n "$VITE_API_URL" || (echo "ERROR: --build-arg VITE_API_URL is required" >&2; exit 1)
+ENV VITE_API_URL=$VITE_API_URL
+RUN npm run build
+
+# Unprivileged nginx: runs as uid 101 and listens on 8080.
+FROM nginxinc/nginx-unprivileged:1.27-alpine
+COPY deploy/nginx.conf /etc/nginx/conf.d/default.conf
+COPY deploy/nginx-security-headers.conf /etc/nginx/snippets/security-headers.conf
+COPY --from=build /app/frontend/dist /usr/share/nginx/html
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget -q -O /dev/null http://127.0.0.1:8080/ || exit 1

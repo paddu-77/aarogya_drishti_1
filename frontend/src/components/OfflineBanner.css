@@ -1,0 +1,9 @@
+/* Connectivity / sync status strip above the page content */
+.offline-banner { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin: 0 0 16px; padding: 8px 14px; border-radius: var(--radius-sm);
+  background: var(--primary-50); border: 1px solid var(--primary-100); color: var(--primary-dark); font-size: 13px; font-weight: 600; }
+.offline-banner.is-offline { background: var(--warn-50); border-color: var(--warn-line); color: var(--warn-ink); font-size: 14px; }
+.offline-banner.has-failed { background: var(--danger-50); border-color: var(--danger-line); color: var(--danger-ink); }
+.offline-banner-count { background: #fff; border: 1px solid currentColor; border-radius: 999px; padding: 1px 10px; font-size: 12px; }
+.offline-banner-link { margin-left: auto; color: inherit; font-weight: 700; }
+.offline-banner-spin { animation: spin 1s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .offline-banner-spin { animation: none; } }

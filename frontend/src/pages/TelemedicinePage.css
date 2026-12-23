@@ -1,0 +1,10 @@
+.tele-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; margin-bottom: 16px; }
+.tele-grid h3 { margin-top: 0; }
+.tele-item { width: 100%; text-align: left; display: flex; flex-direction: column; gap: 3px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; background: #fff; cursor: pointer; font: inherit; }
+.tele-item span { font-size: 13px; color: var(--muted); }
+.tele-item.picked { border-color: var(--primary); background: var(--primary-50); }
+.tele-join { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 8px 0 14px; padding: 14px; border-radius: var(--radius-sm); background: var(--surface-2); }
+.tele-join p { margin: 0; }
+.tele-notes { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 4px; }
+.tele-hint { font-size: 13px; }
+@media (max-width: 900px) { .tele-grid { grid-template-columns: 1fr; } }

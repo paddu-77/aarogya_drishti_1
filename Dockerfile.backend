@@ -1,0 +1,28 @@
+# Aarogya Drishti API. Build from the repository root:
+#   docker build -f Dockerfile.backend -t aarogya-backend .
+# migrate.js and setupDatabase.js read ../../database, so the layout is /app/backend + /app/database.
+
+FROM node:24-alpine AS deps
+# bcrypt is a native module; there is no musl prebuild for every Node ABI, so keep a toolchain in this stage only.
+RUN apk add --no-cache python3 make g++
+WORKDIR /app/backend
+COPY backend/package.json backend/package-lock.json ./
+RUN npm ci --omit=dev && npm cache clean --force
+
+FROM node:24-alpine
+ENV NODE_ENV=production \
+    PORT=5001
+WORKDIR /app/backend
+COPY --from=deps --chown=node:node /app/backend/node_modules ./node_modules
+COPY --chown=node:node backend/ ./
+COPY --chown=node:node database/ /app/database/
+# Uploaded oral images and reports. Private: served only through authenticated API routes.
+RUN mkdir -p /app/backend/uploads && chown -R node:node /app/backend/uploads
+VOLUME ["/app/backend/uploads"]
+
+USER node
+EXPOSE 5001
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||5001)+'/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+
+CMD ["node", "app.js"]

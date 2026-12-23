@@ -1,0 +1,10 @@
+const router = require("express").Router();
+const c = require("../controllers/consultationController");
+const { authorize, CLINICAL_ROLES } = require("../middleware/auth");
+router.get("/video-config", authorize.apply(null, CLINICAL_ROLES), c.videoConfig);
+router.get("/", authorize.apply(null, CLINICAL_ROLES), c.listConsultations);
+router.post("/", authorize("SPECIALIST", "MEDICAL_OFFICER"), c.createConsultation);
+router.put("/:id", authorize("SPECIALIST", "MEDICAL_OFFICER"), c.updateConsultation);
+router.post("/:id/approve", authorize("SPECIALIST", "MEDICAL_OFFICER"), c.approveConsultation);
+router.post("/:id/release-to-patient", authorize("SPECIALIST", "MEDICAL_OFFICER"), c.releaseToPatient);
+module.exports = router;

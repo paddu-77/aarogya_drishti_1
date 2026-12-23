@@ -1,0 +1,14 @@
+.district-band { background: var(--sidebar); color: var(--sidebar-ink); border-radius: 28px; padding: 26px 28px; align-items: center; }
+.district-band h1 { color: #fff; border-bottom-color: var(--accent); }
+.district-band p { color: var(--sidebar-muted); }
+.district-filters .toolbar { align-items: flex-end; margin-bottom: 6px; }
+.district-filter { min-width: 180px; flex: 1; }
+.district-filter select { width: 100%; }
+.district-updating { display: inline-flex; align-items: center; gap: 8px; align-self: center; font-size: 13px; }
+.district-export-note { font-size: 13px; margin: 6px 0 0; }
+.district-charts { margin-bottom: 18px; }
+.district-note { font-size: 13px; margin: 8px 0 0; }
+@media print {
+  .sidebar, .header, .row-actions, .tabs, .no-print, .district-updating, .district-export-note { display: none !important; }
+  .district-filters select { border: 0; padding: 0; appearance: none; }
+}

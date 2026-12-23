@@ -1,0 +1,10 @@
+const router = require("express").Router();
+const c = require("../controllers/videoController");
+const { authorize } = require("../middleware/auth");
+const participants = authorize("SPECIALIST", "MEDICAL_OFFICER", "PATIENT");
+router.post("/:appointmentId/session", participants, c.createSession);
+router.get("/:appointmentId/access", participants, c.access);
+router.get("/:appointmentId/signal", participants, c.getSignals);
+router.post("/:appointmentId/signal", participants, c.postSignal);
+router.post("/:appointmentId/session/end", participants, c.endSession);
+module.exports = router;

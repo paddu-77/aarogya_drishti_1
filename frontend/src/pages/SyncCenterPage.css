@@ -1,0 +1,22 @@
+/* Offline & Sync centre */
+.sync-status { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; }
+.sync-summary { margin-top: 14px; }
+.sync-summary > strong { display: block; margin-bottom: 12px; }
+.sync-conn { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: var(--radius-sm); }
+.sync-conn div { display: flex; flex-direction: column; }
+.sync-conn span { font-size: 13px; }
+.sync-conn.is-online { background: var(--success-50); color: var(--success); }
+.sync-conn.is-offline { background: var(--warn-50); color: var(--warn); }
+.sync-counts { display: flex; flex-wrap: wrap; gap: 10px; }
+.sync-count { min-width: 96px; padding: 8px 12px; border: 1px solid var(--line); border-radius: var(--radius-sm); display: flex; flex-direction: column; background: var(--surface-2); }
+.sync-count strong { font-size: 22px; color: var(--green-900); }
+.sync-count span { font-size: 12px; color: var(--muted); }
+.sync-count.sync-failed strong { color: var(--danger); }
+.sync-count.sync-waiting_login strong { color: var(--warn); }
+.sync-count.sync-synced strong { color: var(--success); }
+.sync-sub { display: block; font-size: 12px; }
+.sync-error { color: var(--danger); font-size: 13px; }
+.sync-info { margin-top: 18px; }
+.sync-info h3 { display: flex; align-items: center; gap: 8px; }
+.sync-steps { margin: 12px 0; padding-left: 20px; }
+.sync-steps li { margin-bottom: 4px; }

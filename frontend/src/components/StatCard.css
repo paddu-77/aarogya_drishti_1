@@ -1,0 +1,12 @@
+.stat-card { display: flex; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 18px; text-decoration: none; color: inherit; box-shadow: var(--shadow-sm); transition: box-shadow .15s, border-color .15s, transform .15s; position: relative; overflow: hidden; }
+.stat-card::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--primary); }
+a.stat-card:hover { border-color: var(--primary-100); box-shadow: var(--shadow); transform: translateY(-1px); }
+.stat-icon { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; flex-shrink: 0; margin-left: 6px; }
+.tone-teal { background: var(--accent-50); color: var(--accent); } .tone-amber { background: var(--warn-50); color: var(--warn); }
+.tone-red { background: var(--danger-50); color: var(--danger); } .tone-blue { background: var(--primary-50); color: var(--primary); }
+.tone-green { background: var(--success-50); color: var(--success); }
+.stat-card:has(.tone-amber)::after { background: var(--highlight); }
+.stat-card:has(.tone-red)::after { background: var(--danger); }
+.stat-card:has(.tone-green)::after { background: var(--success); }
+.stat-value { font-size: 28px; font-weight: 800; color: var(--green-900); line-height: 1.05; letter-spacing: -.03em; }
+.stat-label { font-size: 13px; color: var(--muted); margin-top: 2px; }

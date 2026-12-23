@@ -1,0 +1,95 @@
+# Aarogya Drishti production stack: PostgreSQL + API + static PWA + Caddy (HTTPS).
+# Settings come from a root .env (template: deploy/compose.env.example) and backend/.env (template: backend/.env.example).
+# Only Caddy publishes ports (80/443). See docs/DEPLOYMENT.md.
+#
+# Fresh, empty database: load the synthetic demo data ONCE (DESTRUCTIVE - drops all tables):
+#   docker compose run --rm backend node utils/setupDatabase.js
+# Normal starts only apply pending migrations (non-destructive).
+
+name: aarogya-drishti
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-aarogya_drishti}
+      POSTGRES_USER: ${POSTGRES_USER:-aarogya}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks: [internal]
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    image: aarogya-backend:latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - path: backend/.env
+        required: true
+    # These override anything in backend/.env.
+    # POSTGRES_PASSWORD is embedded in a URL: use a URL-safe value (e.g. hex from `openssl rand -hex 24`).
+    environment:
+      NODE_ENV: production
+      PORT: "5001"
+      TRUST_PROXY: "1"
+      PATIENT_OTP_DEV_MODE: "false"
+      DATABASE_URL: postgresql://${POSTGRES_USER:-aarogya}:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-aarogya_drishti}
+      FRONTEND_URL: ${PUBLIC_URL:-https://${DOMAIN:?set DOMAIN in .env}}
+    command: ["sh", "-c", "node utils/migrate.js && exec node app.js"]
+    volumes:
+      - uploads:/app/backend/uploads
+    expose:
+      - "5001"
+    networks: [internal]
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+      args:
+        VITE_API_URL: ${VITE_API_URL:-https://${DOMAIN:?set DOMAIN in .env}/api}
+    image: aarogya-frontend:latest
+    restart: unless-stopped
+    expose:
+      - "8080"
+    networks: [internal]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - backend
+      - frontend
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?set ACME_EMAIL in .env}
+    ports:
+      - "${HTTP_PORT:-80}:80"
+      - "${HTTPS_PORT:-443}:443"
+      - "${HTTPS_PORT:-443}:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks: [internal]
+
+volumes:
+  pgdata:
+  uploads:
+  caddy_data:
+  caddy_config:
+
+networks:
+  internal:

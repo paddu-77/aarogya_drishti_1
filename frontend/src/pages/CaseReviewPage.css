@@ -1,0 +1,52 @@
+.case-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; }
+.case-left, .case-right { display: flex; flex-direction: column; gap: 16px; }
+.case-grid h3 { margin-top: 0; }
+.plain-list { margin: 0 0 12px; padding-left: 18px; line-height: 1.7; }
+.prev-link { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; }
+.case-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+.case-photo { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 6px; display: flex; flex-direction: column; gap: 5px; font-size: 13px; }
+.case-photo-thumb { position: relative; display: block; width: 100%; height: 120px; padding: 0; border: 0; border-radius: 6px; overflow: hidden; background: var(--surface-2); cursor: pointer; }
+.case-photo-thumb img { display: block; width: 100%; height: 120px; object-fit: cover; }
+.case-photo-thumb .secure-image-loading, .case-photo-thumb .secure-image-missing { display: grid; place-items: center; height: 120px; color: var(--muted); font-size: 12px; }
+.case-photo-site { color: var(--green-800); font-weight: 600; }
+.case-photo .chips { gap: 4px; }
+.image-replacement-section { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 14px; }
+.image-replacement-request { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin-top: 10px; }
+.image-replacement-request > img { display: block; max-width: min(100%, 360px); max-height: 260px; object-fit: contain; margin: 10px 0; border-radius: 8px; }
+.photo-recapture-fields { border-left: 3px solid var(--primary); padding-left: 12px; margin: 12px 0; }
+.patient-photo-request { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin: 12px 0; }
+.patient-photo-request p { margin: 5px 0; }
+.chip-warn { background: var(--warn-50); border-color: var(--warn-line); color: var(--warn-ink); font-size: 12px; padding: 2px 8px; }
+.case-checksum { font-size: 11.5px; color: var(--muted); background: var(--surface-2); border-radius: 6px; padding: 2px 6px; align-self: flex-start; }
+.annot-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.annot-ring { fill: rgba(255, 255, 255, .15); stroke: #fff; stroke-width: 3; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .7)); }
+.annot-dot { fill: var(--highlight); stroke: #fff; stroke-width: 1; }
+.big-photo-frame { position: relative; }
+.big-photo { display: block; width: 100%; max-height: 70vh; object-fit: contain; }
+
+/* AI (advisory) and Medical Officer decision are visually distinct areas */
+.case-section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.case-section-head h3, .case-section-head h2 { display: flex; align-items: center; gap: 8px; margin: 0; }
+.case-ai-section { background: #FBF6EA; border: 1px dashed var(--highlight); border-left: 5px solid var(--highlight); }
+.case-ai-section h3 .icon { color: var(--warn); }
+.case-advisory-tag { font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--warn-ink); background: var(--warn-50); border: 1px solid var(--warn-line); border-radius: 999px; padding: 3px 10px; }
+.case-ai-group + .case-ai-group { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--warn-line); }
+.case-ai-group h4 { margin: 0 0 6px; font-size: 15px; color: var(--green-900); }
+.case-ai-label { margin: 0 0 6px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.case-ai-history { margin-top: 10px; }
+.case-ai-history summary { cursor: pointer; font-weight: 600; color: var(--primary); margin-bottom: 8px; font-size: 14px; }
+.case-mo-section { display: flex; flex-direction: column; gap: 16px; border-top: 3px solid var(--primary); padding-top: 14px; }
+.case-mo-head { margin-bottom: 0; }
+.case-mo-head h2 { font-size: 20px; color: var(--primary-dark); }
+.case-mo-head h2 .icon { color: var(--primary); }
+.case-mo-head p { margin: 0; flex-basis: 100%; }
+.case-mo-section .card { margin-bottom: 0; border-left: 5px solid var(--primary); }
+
+.review-item { border-left: 3px solid var(--primary); padding: 6px 12px; margin-bottom: 12px; }
+.review-item p { margin: 6px 0; }
+.decision-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+.decision { border: 1px solid var(--line); border-radius: 10px; padding: 10px; cursor: pointer; display: flex; flex-direction: row; gap: 8px; align-items: center; font-weight: 500; color: var(--ink); }
+.decision.chosen { border-color: var(--primary); background: var(--primary-50); }
+.decision.disabled { opacity: .5; cursor: not-allowed; }
+@media (max-width: 900px) { .case-grid { grid-template-columns: 1fr; } .decision-list { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .patient-photo-request { flex-direction: column; } }

@@ -1,0 +1,15 @@
+.mon-h { font-size: 18px; margin: 22px 0 12px; }
+.mon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-bottom: 8px; }
+.mon-card {
+  display: grid;
+  grid-template-columns: 10px 22px 1fr;
+  gap: 10px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.mon-card small { display: block; color: var(--muted); font-size: 12px; word-break: break-all; }
+.mon-num { display: block; font-size: 26px; margin-top: 6px; color: var(--green-900); }

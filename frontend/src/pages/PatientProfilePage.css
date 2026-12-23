@@ -1,0 +1,22 @@
+.profile-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; align-items: start; }
+.profile-screening { display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: var(--bg); margin-bottom: 8px; text-decoration: none; color: inherit; }
+.timeline { list-style: none; margin: 0; padding: 0; position: relative; }
+.timeline::before { content: ""; position: absolute; left: 17px; top: 6px; bottom: 6px; width: 2px; background: var(--teal-100); }
+.timeline li { display: flex; gap: 14px; padding-bottom: 16px; position: relative; }
+.tl-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--teal-50); border: 2px solid var(--teal-500); display: grid; place-items: center; font-size: 15px; flex-shrink: 0; z-index: 1; }
+.timeline p { margin: 2px 0; font-size: 14px; }
+.timeline small { color: var(--muted); }
+.consent-status { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.consent-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 13px; border: 1px solid var(--line); background: var(--surface-2); }
+.consent-given { background: var(--success-50); border-color: var(--success-line); color: var(--success-ink); }
+.consent-withdrawn { background: var(--danger-50); border-color: var(--danger-line); color: var(--danger-ink); }
+.consent-none { color: var(--muted); }
+.consent-note { font-size: 13px; margin: 6px 0 12px; }
+.consent-form { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+.consent-form h4 { margin: 0 0 8px; }
+.consent-fieldset { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 8px 14px 10px; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.consent-fieldset legend { font-size: 13px; font-weight: 700; color: var(--green-800); padding: 0 6px; }
+.consent-fieldset .check-row { font-size: 14px; color: var(--ink); }
+.outcome-item { border-bottom: 1px solid var(--line); padding: 8px 0; }
+.outcome-item p { margin: 4px 0; font-size: 14px; }
+@media (max-width: 1000px) { .profile-grid { grid-template-columns: 1fr; } }

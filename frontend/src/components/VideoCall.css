@@ -1,0 +1,14 @@
+.video-call { display: flex; flex-direction: column; gap: 10px; }
+.vc-state { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: var(--surface-2); color: var(--muted); }
+.vc-dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+.vc-waiting, .vc-connecting, .vc-starting { background: var(--warn-50); color: var(--warn); }
+.vc-connected { background: var(--success-50); color: var(--success); }
+.vc-disconnected, .vc-ended { background: var(--danger-50); color: var(--danger); }
+.vc-stage { position: relative; background: #0b1f1d; border-radius: 14px; min-height: 340px; height: min(68vh, 700px); overflow: hidden; }
+.vc-stage > div, .vc-stage iframe { width: 100%; height: 100%; border: 0; }
+.vc-loading { min-height: 180px; display: grid; place-items: center; color: var(--muted); }
+.vc-note { font-size: 12.5px; margin: 0; display: flex; gap: 6px; align-items: flex-start; }
+.vc-note .icon { margin-top: 2px; }
+.video-call .call-controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.vc-meta { display: flex; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 13px; }
+@media (max-width: 700px) { .vc-stage { height: 70vh; min-height: 360px; } }

@@ -1,0 +1,24 @@
+.sec-top { margin-bottom: 18px; }
+.sec-top .card { margin-bottom: 0; }
+.sec-top p { margin: 0 0 10px; }
+.sec-on, .sec-off { display: inline-flex; align-items: center; gap: 6px; }
+.sec-on { color: var(--success); }
+.sec-off { color: var(--warn); }
+.sec-panel { max-width: 760px; }
+.sec-steps { margin: 0 0 16px; padding-left: 22px; line-height: 1.7; }
+.sec-steps li + li { margin-top: 6px; }
+.sec-key-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 12px; }
+.sec-qr { display: block; width: 220px; max-width: 100%; height: auto; margin: 0 auto 14px; background: #fff; padding: 8px; border-radius: 8px; }
+.sec-recovery-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 12px 0; }
+.sec-recovery-list code { padding: 8px; border: 1px solid var(--line); border-radius: 6px; text-align: center; user-select: all; }
+.sec-key-label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-bottom: 6px; }
+.sec-key-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.sec-key { display: flex; flex-wrap: wrap; gap: 4px 12px; font-family: "Consolas", "Courier New", monospace; font-size: 18px; font-weight: 700; color: var(--green-900); letter-spacing: .06em; user-select: all; }
+.sec-link { margin: 0 0 6px; }
+.sec-link summary { cursor: pointer; font-weight: 600; color: var(--primary); }
+.sec-url { display: block; margin-top: 8px; padding: 10px; background: var(--bg); border-radius: 8px; font-size: 12.5px; word-break: break-all; }
+.sec-small { display: flex; gap: 6px; align-items: flex-start; font-size: 13px; margin: 6px 0 14px; }
+.sec-code-form { display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.sec-code-field { margin: 0; }
+.sec-code { width: 190px; font-size: 22px; letter-spacing: .35em; text-align: center; font-variant-numeric: tabular-nums; }
+.sec-code.input-invalid { border-color: var(--danger); }

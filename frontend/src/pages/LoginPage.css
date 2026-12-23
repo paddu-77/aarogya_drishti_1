@@ -1,0 +1,6 @@
+/* Staff login uses the shared AuthShell layout (components/AuthShell.css). */
+.auth-form label { font-size: 13.5px; }
+.auth-form .mfa-code-input { font-size: 24px; letter-spacing: .4em; text-align: center; font-variant-numeric: tabular-nums; padding: 12px 8px; }
+.mfa-back { align-self: center; display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; color: var(--primary); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; padding: 4px 8px; border-radius: 8px; }
+.mfa-back:hover { text-decoration: underline; }
+.mfa-back:disabled { opacity: .55; cursor: not-allowed; }

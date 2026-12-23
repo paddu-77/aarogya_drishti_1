@@ -1,0 +1,2 @@
+.row-inactive td { opacity: .55; }
+.registry-filters { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 14px; margin-bottom: 14px; }

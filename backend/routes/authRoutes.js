@@ -1,0 +1,13 @@
+const router = require("express").Router();
+const c = require("../controllers/authController");
+const { authenticate } = require("../middleware/auth");
+router.post("/register", c.register);
+router.post("/login", c.login);
+router.post("/mfa/verify", c.verifyMfa);
+router.get("/me", authenticate, c.me);
+router.post("/logout", authenticate, c.logout);
+router.post("/mfa/setup", authenticate, c.setupMfa);
+router.post("/mfa/enable", authenticate, c.enableMfa);
+router.post("/mfa/disable", authenticate, c.disableMfa);
+router.post("/mfa/recovery-codes", authenticate, c.regenerateRecoveryCodes);
+module.exports = router;

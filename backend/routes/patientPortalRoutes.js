@@ -1,0 +1,25 @@
+// Mounted at /api/patient-portal behind authenticate + authorize("PATIENT") (see app.js)
+const router = require("express").Router();
+const c = require("../controllers/patientPortalController");
+const imageReplacement = require("../controllers/imageReplacementController");
+const { imageUpload } = require("../middleware/upload");
+router.get("/me", c.getProfile);
+router.put("/me/language", c.setLanguage);
+router.get("/summary", c.getSummary);
+router.get("/appointments", c.listAppointments);
+router.get("/booking-options", c.bookingOptions);
+router.get("/slots", c.availableSlots);
+router.post("/appointments", c.bookAppointment);
+router.put("/appointments/:id/cancel", c.cancelAppointment);
+router.get("/screenings", c.listScreenings);
+router.get("/screenings/:id", c.getScreening);
+router.get("/images/:imageId/file", c.getImageFile);
+router.get("/referrals", c.listReferrals);
+router.get("/investigations", c.listInvestigations);
+router.get("/investigations/:id/report", c.getInvestigationReport);
+router.get("/follow-ups", c.listFollowUps);
+router.get("/notifications", c.listNotifications);
+router.get("/image-replacements", imageReplacement.patientList);
+router.get("/image-replacements/:requestId", imageReplacement.patientGet);
+router.post("/image-replacements/:requestId/submit", imageUpload.single("image"), imageReplacement.submitReplacement);
+module.exports = router;
