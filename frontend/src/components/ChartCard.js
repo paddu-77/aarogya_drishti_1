@@ -3,7 +3,7 @@ import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, CartesianGri
 import { useLang } from "../translations/LanguageContext";
 import "./ChartCard.css";
 
-const COLORS = ["#0F766E", "#059669", "#14B8A6", "#0D9488", "#5B6F6C", "#115E59", "#34D399"];
+const COLORS = ["#147E9A", "#25A9B5", "#1B5265", "#43B9C1", "#5C7882", "#0F637A", "#15957D"];
 
 // type: "bar" | "line" | "pie". data: [{name, value}].
 // translate: prefix for coded names (e.g. "st" for statuses); place names are shown as stored.
@@ -19,10 +19,10 @@ function ChartCard(props) {
       {data.map(function (d, i) { return <Cell key={i} fill={COLORS[i % COLORS.length]} />; })}</Pie><Tooltip /><Legend /></PieChart>);
   } else if (props.type === "line") {
     chart = (<LineChart data={data}><CartesianGrid strokeDasharray="3 3" stroke="var(--line)" /><XAxis dataKey="name" fontSize={12} /><YAxis allowDecimals={false} fontSize={12} /><Tooltip />
-      <Line type="monotone" dataKey="value" name={valueName} stroke="#0F766E" strokeWidth={3} dot={{ r: 4 }} /></LineChart>);
+      <Line type="monotone" dataKey="value" name={valueName} stroke="#147E9A" strokeWidth={3} dot={{ r: 4, fill: "#25A9B5", stroke: "#F4FBFC", strokeWidth: 2 }} /></LineChart>);
   } else {
     chart = (<BarChart data={data}><CartesianGrid strokeDasharray="3 3" stroke="var(--line)" /><XAxis dataKey="name" fontSize={12} /><YAxis allowDecimals={false} fontSize={12} /><Tooltip />
-      <Bar dataKey="value" name={valueName} fill="#0F766E" radius={[8, 8, 0, 0]} /></BarChart>);
+      <Bar dataKey="value" name={valueName} fill="#1689A1" radius={[8, 8, 0, 0]} /></BarChart>);
   }
   return (
     <div className="chart-card">

@@ -16,7 +16,7 @@ export function ThemeProvider(props) {
 
   useEffect(function () {
     document.documentElement.setAttribute("data-theme", theme);
-    const color = theme === "dark" ? "#0B1413" : "#0F766E";
+    const color = theme === "dark" ? "#0A1B25" : "#082D40";
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", color);
   }, [theme]);
